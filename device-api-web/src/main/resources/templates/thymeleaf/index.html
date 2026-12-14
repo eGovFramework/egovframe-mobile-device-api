@@ -17,7 +17,15 @@
     <p><a th:href="@{/fcm}" th:text="#{main.fcm}">FCM push send admin</a></p>
     <p><a th:href="@{/ai-chat}" th:text="#{main.aiChat}">AI Chat RAG document admin</a></p>
 
-    <br/>
+    <hr/>
+
+    <!-- 로그인 상태. 메인은 인증 없이 열리고, 그 외 화면은 로그인이 필요하다(Swagger 는 관리자 전용). -->
+    <p th:if="${loginUser == null}"><a th:href="@{/login}" th:text="#{main.login}">Log in</a></p>
+    <p th:if="${loginUser != null}">
+        <span th:text="#{main.loginUser}">Signed in as</span> : <strong th:text="${loginUser}"></strong>
+        &nbsp;<a th:href="@{/logout}" th:text="#{main.logout}">Logout</a>
+    </p>
+
     <br/>
 
 </body>

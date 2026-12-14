@@ -1,5 +1,7 @@
 package egovframework.hyb;
 
+import java.security.Principal;
+
 import org.egovframe.rte.psl.dataaccess.mapper.EgovMapper;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
@@ -24,8 +26,12 @@ public class EgovBootApplication {
 	@Controller
 	@Hidden
 	static class IndexController {
+		// 메인은 인증 없이 열린다. 로그인한 경우에만 사용자 ID를 화면에 넘긴다.
 		@GetMapping("/")
-		public String index() {
+		public String index(Model model, Principal principal) {
+			if (principal != null) {
+				model.addAttribute("loginUser", principal.getName());
+			}
 			return "index";
 		}
 
