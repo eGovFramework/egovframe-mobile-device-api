@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title th:text="#{login.title}">로그인</title>
+
+    <!-- KRDS CSS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/component/output.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/egovframe.css}"/>
+
+    <script th:inline="javascript">
+        function loginView() {
+            const button = document.getElementById('passwordToggle');
+            const passwordField = document.getElementById('password');
+            if (passwordField.type === 'password') {
+                button.classList.replace('ico-pw-visible', 'ico-pw-visible-on');
+                passwordField.type = 'text';
+            } else {
+                button.classList.replace('ico-pw-visible-on', 'ico-pw-visible');
+                passwordField.type = 'password';
+            }
+        }
+
+        function login() {
+            const userId = document.getElementById('username').value;
+            const userPw = document.getElementById('password').value;
+
+            if (userId.length === 0) {
+                alert(/*[[#{login.validate.idCheck}]]*/ '');
+                return false;
+            } else if (userPw.length === 0) {
+                alert(/*[[#{login.validate.passCheck}]]*/ '');
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+<div id="container" class="inner">
+
+    <!-- Page Title -->
+    <h2 class="heading-large" th:text="#{login.title}">로그인</h2>
+
+    <div id="content_pop">
+        <!-- Spring Security 가 처리하는 로그인 폼 -->
+        <form id="loginForm" name="loginForm" method="post" th:action="@{/loginProcess}" onsubmit="return login()">
+            <div class="tab-conts-wrap">
+                <section class="tab-conts active" data-quick-nav="false">
+                    <div class="login-form-area type-tab">
+                        <div class="login-wrap">
+                            <fieldset>
+                                <legend th:text="#{login.form.legend}">로그인 폼</legend>
+                                <div class="fieldset">
+                                    <div class="form-group">
+                                        <div class="form-tit">
+                                            <label for="username" th:text="#{login.id}">아이디</label>
+                                        </div>
+                                        <div class="form-conts">
+                                            <input type="text" id="username" name="username" class="krds-input" autocomplete="username" maxlength="30" th:placeholder="#{login.validate.idCheck}">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="form-tit">
+                                            <label for="password" th:text="#{login.password}">비밀번호</label>
+                                        </div>
+                                        <div class="form-conts btn-ico-wrap">
+                                            <input type="password" id="password" name="password" class="krds-input" autocomplete="current-password" maxlength="30" th:placeholder="#{login.validate.passCheck}">
+                                            <button type="button" id="passwordToggle" class="krds-btn svg-icon ico-pw-visible" onclick="loginView()">
+                                                <span class="sr-only" th:text="#{login.showPassword}">입력한 비밀번호 보기</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <button type="submit" class="krds-btn large primary" th:text="#{login.title}">로그인</button>
+                                    </div>
+                                    <div class="form-group">
+                                        <a th:href="@{/}" class="krds-btn large tertiary" th:text="#{login.home}">메인으로</a>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

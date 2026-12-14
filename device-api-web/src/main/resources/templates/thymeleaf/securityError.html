@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title th:text="#{login.error.title}">로그인 실패</title>
+
+    <!-- KRDS CSS -->
+    <link rel="stylesheet" type="text/css" th:href="@{/css/component/output.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/egovframe.css}"/>
+
+    <style>
+        .error-container { max-width: 600px; margin: 50px auto; padding: 30px; }
+        .error-content { text-align: center; }
+        .error-box { padding: 20px; margin: 20px 0; border: 1px solid; border-radius: 4px; }
+        .error-box p { margin: 0; }
+        .error-box.warning { border-color: #ffc107; background-color: #fff3cd; color: #856404; }
+        .error-box.danger { border-color: #dc3545; background-color: #f8d7da; color: #721c24; }
+        .error-box.info { border-color: #0dcaf0; background-color: #cff4fc; color: #055160; }
+        .btn-group { margin-top: 30px; display: flex; gap: 10px; justify-content: center; }
+    </style>
+</head>
+
+<body>
+<div id="container" class="inner">
+    <div class="error-container">
+
+        <!-- 접근 권한 없음 -->
+        <div th:if="${errorType == 'accessDenied'}">
+            <div class="error-content">
+                <h2 class="heading-large" th:text="#{login.error.accessDenied.title}">접근 권한 없음</h2>
+                <div class="error-box warning">
+                    <p><strong th:text="#{login.error.accessDenied.message}">이 기능에 대한 권한이 없습니다. 관리자에게 문의하세요.</strong></p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <a th:href="@{/}" class="krds-btn large primary" th:text="#{login.error.backToMain}">메인으로</a>
+            </div>
+        </div>
+
+        <!-- 로그인 실패 -->
+        <div th:if="${errorType == 'loginFailure'}">
+            <div class="error-content">
+                <h2 class="heading-large" th:text="#{login.error.title}">로그인 실패</h2>
+                <div class="error-box danger">
+                    <p><strong th:text="#{login.error.message}">아이디 또는 비밀번호가 올바르지 않습니다.</strong></p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <a th:href="@{/login}" class="krds-btn large primary" th:text="#{login.error.backToLogin}">로그인 페이지로</a>
+            </div>
+        </div>
+
+        <!-- 중복 로그인으로 세션 만료 -->
+        <div th:if="${errorType == 'sessionExpired'}">
+            <div class="error-content">
+                <h2 class="heading-large" th:text="#{login.error.sessionExpired.title}">세션 만료</h2>
+                <div class="error-box info">
+                    <p><strong th:text="#{login.error.sessionExpired.message}">다른 기기에서 로그인하여 현재 세션이 종료되었습니다.</strong></p>
+                </div>
+            </div>
+            <div class="btn-group">
+                <a th:href="@{/login}" class="krds-btn large primary" th:text="#{login.error.backToLogin}">로그인 페이지로</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

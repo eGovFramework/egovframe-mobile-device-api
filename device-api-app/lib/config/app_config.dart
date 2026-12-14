@@ -1,18 +1,18 @@
 import 'dart:convert';
 
-/// ?깆쓽 怨듯넻 ?ㅼ젙??愿由ы븯???대옒??
+/// 앱의 공통 설정을 관리하는 클래스.
 ///
-/// 二쇱냼? 怨꾩젙? 鍮뚮뱶 ?몄옄濡??섍릿??
-/// local ?? `--dart-define=APP_ENV=local --dart-define=API_HOST=127.0.0.1`
-/// dev ?? `--dart-define=APP_ENV=dev --dart-define=API_BASE_URL=https://example.com:9700 --dart-define=API_USERNAME=deviceapi --dart-define=API_PASSWORD=...`
-/// MQTT ?묒냽 媛믪? ?쒕쾭 ?꾨줈?뚯씪?먯꽌 ?쎄퀬, IoT ?붾㈃?먯꽌 ?곌껐???뚮쭔 ?ъ슜?쒕떎.
+/// 주소와 계정은 빌드 인자로 넘긴다.
+/// local : `--dart-define=APP_ENV=local --dart-define=API_HOST=127.0.0.1`
+/// dev : `--dart-define=APP_ENV=dev --dart-define=API_BASE_URL=https://example.com:9700 --dart-define=API_USERNAME=deviceapi --dart-define=API_PASSWORD=...`
+/// MQTT 접속 값은 서버 프로파일에서 읽고, IoT 화면에서 연결할 때만 사용한다.
 class AppConfig {
   static const String appEnv = String.fromEnvironment(
     'APP_ENV',
     defaultValue: 'local',
   );
 
-  /// ?ㅽ궡怨??몄뒪?몃? ??踰덉뿉 吏?뺥븷 ???ъ슜?쒕떎. 鍮꾩뼱 ?덉쑝硫?APP_ENV濡?議고빀?쒕떎.
+    /// 스킴과 호스트를 한 번에 지정할 때 사용한다. 비어 있으면 APP_ENV로 조합한다.
   static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL');
   // static const String apiHost = String.fromEnvironment('API_HOST', defaultValue: '127.0.0.1');
   static const String apiHost = String.fromEnvironment(
@@ -24,10 +24,18 @@ class AppConfig {
     defaultValue: '9700',
   );
 
-  static const String apiUsername = String.fromEnvironment('API_USERNAME');
-  static const String apiPassword = String.fromEnvironment('API_PASSWORD');
+  /// 로컬 서버 API는 Basic 인증이 필요하다. 비어 있으면 헤더를 보내지 않아 로그인 화면이 돌아온다.
+  /// 샘플 계정은 user / 1 이다. --dart-define=API_USERNAME, API_PASSWORD 로 덮어쓸 수 있다.
+  static const String apiUsername = String.fromEnvironment(
+    'API_USERNAME',
+    defaultValue: 'user',
+  );
+  static const String apiPassword = String.fromEnvironment(
+    'API_PASSWORD',
+    defaultValue: '1',
+  );
 
-  // API ?붾뱶?ъ씤?몃뱾
+    // API Endpoints
   static const String acceleratorEndpoint = '/acl';
   static const String fileReadWriteEndpoint = '/frw';
   static const String gpsEndpoint = '/gps';
@@ -47,7 +55,6 @@ class AppConfig {
   static const String aiChatEndpoint = '/aic';
   static const String websocketPath = '/websocket/chat.ws';
 
-  /// DEV ?쒕쾭媛 Basic ?몄쬆???붽뎄?????붿껌 ?ㅻ뜑. local? 鍮꾩뼱 ?덈떎.
   static Map<String, String> get authorizationHeaders {
     if (apiUsername.isEmpty && apiPassword.isEmpty) {
       return const {};
@@ -73,7 +80,7 @@ class AppConfig {
   static const String gpsTableName = 'GPS';
   static const String networkTableName = 'NETWORK';
 
-  /// Media ??硫뷀? ?뚯씠釉?(MySQL MEDIA + FILE_DETAIL_INFO 議곗씤 ?뺥깭, Streaming??MEDIA? 援щ텇)
+  // Media app meta table
   static const String mediaInfoTableName = 'MEDIA_INFO';
   static const String fileReadWriteTableName = 'FILE_READER_WRITE';
   static const String fileOpenerTableName = 'FILE_OPENER_LIST';
@@ -82,16 +89,16 @@ class AppConfig {
   static const String iotTableName = 'IOT_MESSAGE';
   static const String aiChatTableName = 'AI_CHAT_INFO';
 
-  // ??꾩븘???ㅼ젙
+  // Timeout settings
   static const Duration defaultTimeout = Duration(seconds: 10);
   static const Duration fileUploadTimeout = Duration(seconds: 20);
   static const Duration fileDownloadTimeout = Duration(seconds: 30);
 
-  // ?몄뀡 留뚮즺 ?쒓컙 ?ㅼ젙
+  // Session Timeout
   static const Duration sessionTimeout = Duration(minutes: 10);
 
-  /// Google Maps API ??(AndroidManifest `com.google.android.geo.API_KEY`? ?숈씪 媛?
-  /// 鍮뚮뱶 ?? --dart-define=GOOGLE_MAPS_API_KEY=your_key
+  /// Google Maps API Key (==AndroidManifest `com.google.android.geo.API_KEY`)
+  /// Build : --dart-define=GOOGLE_MAPS_API_KEY=your_key
   static const String googleMapsApiKey = String.fromEnvironment(
     'GOOGLE_MAPS_API_KEY',
     defaultValue: 'GOOGLE_MAP_API_KEY',
@@ -103,7 +110,7 @@ class AppConfig {
     'YOUR_API_KEY_HERE',
   };
 
-  /// ????Google Maps ?ъ슜 媛???щ?
+  /// Google Maps UseYn
   static bool get isGoogleMapsConfigured =>
       !_invalidGoogleMapsApiKeys.contains(googleMapsApiKey);
 
@@ -117,7 +124,7 @@ class AppConfig {
     return '$scheme://$apiHost:$apiPort';
   }
 
-  // ?꾩껜 URL ?앹꽦 ?ы띁 硫붿꽌?쒕뱾
+//// Url create helper method
   static String getAcceleratorUrl(String path) =>
       '$currentBaseUrl$acceleratorEndpoint$path';
   static String getFileReadWriteUrl(String path) =>

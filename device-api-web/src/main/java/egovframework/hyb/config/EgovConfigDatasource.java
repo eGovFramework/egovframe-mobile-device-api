@@ -44,6 +44,9 @@ public class EgovConfigDatasource {
 		dataSource.setUrl(url);
 		dataSource.setUsername(username);
 		dataSource.setPassword(password);
+		if ("hsql".equalsIgnoreCase(dbType)) {
+			HsqlSchemaInitializer.initialize(dataSource);
+		}
 		return dataSource;
 	}
 }
