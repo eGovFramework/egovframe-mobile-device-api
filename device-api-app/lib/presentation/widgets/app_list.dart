@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:egovframe_mobile_deviceapi_app/domain/shared/entities/app_item.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/resources/color_style.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/accelerator/view/accelerator_info.dart';
-import 'package:egovframe_mobile_deviceapi_app/presentation/screens/fileopener/view/fileOpener_main.dart';
+import 'package:egovframe_mobile_deviceapi_app/presentation/screens/fileopener/view/fileopener_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/interface/view/interface_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/media/view/media_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/network/view/network_main.dart';

@@ -3,7 +3,7 @@ import 'package:egovframe_mobile_deviceapi_app/presentation/screens/application_
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/deviceInfo/view/device_info_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/fileMgmt/view/file_mgmt_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/fileReadWrite/view/file_readwrite_main.dart';
-import 'package:egovframe_mobile_deviceapi_app/presentation/screens/fileopener/view/fileOpener_main.dart';
+import 'package:egovframe_mobile_deviceapi_app/presentation/screens/fileopener/view/fileopener_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/gps/view/gps_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/interface/view/interface_main.dart';
 import 'package:egovframe_mobile_deviceapi_app/presentation/screens/media/view/media_main.dart';

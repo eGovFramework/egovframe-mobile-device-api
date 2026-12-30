@@ -38,6 +38,25 @@ subprojects {
         }
     }
 }
+
+// CameraX 1.5.3은 JDK 25의 타입 어노테이션 해석에 필요한 클래스를 런타임에만 제공합니다.
+project(":camera_android_camerax") {
+    pluginManager.withPlugin("com.android.library") {
+        dependencies.add("compileOnly", "androidx.concurrent:concurrent-futures:1.1.0")
+    }
+}
+
+// sensors_plus 4.0.2는 API 33을 지정하지만 AndroidX 의존성은 API 34 이상을 요구합니다.
+project(":sensors_plus") {
+    pluginManager.withPlugin("com.android.library") {
+        extensions.configure<com.android.build.api.variant.LibraryAndroidComponentsExtension> {
+            finalizeDsl { android ->
+                android.compileSdk = maxOf(34, android.compileSdk ?: 34)
+            }
+        }
+    }
+}
+
 subprojects {
     project.evaluationDependsOn(":app")
 }
