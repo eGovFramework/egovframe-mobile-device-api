@@ -75,6 +75,9 @@ android {
         debug {
             isDebuggable = true
             isMinifyEnabled = false
+            if (providers.gradleProperty("unsignedDebug").orNull == "true") {
+                signingConfig = null
+            }
         }
     }
 }
