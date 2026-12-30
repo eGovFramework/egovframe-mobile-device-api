@@ -42,7 +42,7 @@ subprojects {
 // CameraX 1.5.3은 JDK 25의 타입 어노테이션 해석에 필요한 클래스를 런타임에만 제공합니다.
 project(":camera_android_camerax") {
     pluginManager.withPlugin("com.android.library") {
-        dependencies.add("compileOnly", "androidx.concurrent:concurrent-futures:1.2.0")
+        dependencies.add("compileOnly", "androidx.concurrent:concurrent-futures:1.1.0")
     }
 }
 
